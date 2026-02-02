@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { Icon } from '@iconify/react'
 import { OrderRow, AllocationStatus, InventoryItem } from '@/lib/types'
 import { ApiService } from '@/utils/apiService'
 import {
@@ -352,14 +353,14 @@ export default function OrdersView() {
               Running Assignment...
             </>
           ) : (
-            '🚀 Run Auto-Assignment'
+            <><Icon icon="ant-design:play-circle-outlined" className="text-lg" /> Run Auto-Assignment</>
           )}
         </button>
         <button
           onClick={fetchData}
-          className="px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700"
+          className="px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700 flex items-center gap-2"
         >
-          🔄 Refresh Orders
+          <Icon icon="ant-design:reload-outlined" className="text-lg" /> Refresh Orders
         </button>
       </div>
 

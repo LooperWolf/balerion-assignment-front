@@ -1,5 +1,6 @@
 'use client'
 
+import { Icon } from '@iconify/react'
 import { InventoryItem } from '@/lib/types'
 import { useState } from 'react'
 
@@ -143,7 +144,7 @@ export default function SupplyRelocation({ inventory, onRelocate }: SupplyReloca
               Relocating...
             </>
           ) : (
-            '🚚 Relocate Supply'
+            <><Icon icon="ant-design:swap-outlined" className="text-lg" /> Relocate Supply</>
           )}
         </button>
       </form>

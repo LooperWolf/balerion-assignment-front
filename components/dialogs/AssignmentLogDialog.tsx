@@ -1,5 +1,6 @@
 'use client'
 
+import { Icon } from '@iconify/react'
 import { AllocationStatus } from '@/lib/types'
 
 interface AssignmentLogEntry {
@@ -50,12 +51,11 @@ export default function AssignmentLogDialog({
             onClick={onCancel}
             className="text-gray-500 hover:text-gray-700"
           >
-            ✕
+            <Icon icon="ant-design:close-outlined" width={20} height={20} />
           </button>
         </div>
         
         <div className="flex-1 overflow-y-auto p-6">
-          {/* Assignment Summary Cards */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
             <div className="bg-blue-50 rounded-lg p-4 text-center">
               <div className="text-2xl font-bold text-blue-900">{assignmentResult?.summary?.totalOrders || 0}</div>
@@ -75,12 +75,10 @@ export default function AssignmentLogDialog({
             </div>
           </div>
 
-          {/* Allocation Heatmap/Diagram */}
           <div className="mb-6">
             <h4 className="font-medium text-gray-900 mb-3">Warehouse Allocation Map</h4>
             <div className="bg-white border rounded-lg p-4 overflow-x-auto">
               <div className="min-w-full">
-                {/* Headers */}
                 <div className="grid grid-cols-7 gap-2 mb-2">
                   <div className="text-center text-sm font-medium text-gray-700">Order ID</div>
                   <div className="text-center text-sm font-medium text-gray-700">Item</div>
@@ -91,7 +89,6 @@ export default function AssignmentLogDialog({
                   <div className="text-center text-sm font-medium text-gray-700">Actions</div>
                 </div>
                 
-                {/* Allocation Rows */}
                 {assignmentResult?.orders?.map((order: any, index: number) => (
                   <div key={index} className="grid grid-cols-7 gap-2 mb-2 p-2 border rounded-md hover:bg-gray-50">
                     <div className="text-center text-sm text-gray-900 truncate">{order.subOrderId}</div>
@@ -145,7 +142,6 @@ export default function AssignmentLogDialog({
             </div>
           </div>
 
-          {/* Process Log */}
           <div>
             <h4 className="font-medium text-gray-900 mb-3">Detailed Process Log</h4>
             <div className="border rounded-md max-h-60 overflow-y-auto">

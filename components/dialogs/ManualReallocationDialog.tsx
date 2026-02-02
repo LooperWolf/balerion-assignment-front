@@ -1,5 +1,6 @@
 'use client'
 
+import { Icon } from '@iconify/react'
 import { AllocationStatus, OrderRow } from '@/lib/types'
 
 interface ManualReallocationDialogProps {
@@ -105,6 +106,7 @@ export default function ManualReallocationDialog({
                     onChange={(e) => onSourceTypeChange(e.target.value as 'warehouse' | 'order')}
                     className="mr-2"
                   />
+                  <Icon icon="ant-design:shop-outlined" width={20} height={20} className="text-gray-600 mr-2" />
                   <span className="font-medium text-gray-900">From Warehouse</span>
                 </label>
                 {reallocSource === 'warehouse' && (
@@ -135,6 +137,7 @@ export default function ManualReallocationDialog({
                     onChange={(e) => onSourceTypeChange(e.target.value as 'warehouse' | 'order')}
                     className="mr-2"
                   />
+                  <Icon icon="ant-design:swap-outlined" width={20} height={20} className="text-gray-600 mr-2" />
                   <span className="font-medium text-gray-900">From Another Order</span>
                 </label>
                 {reallocSource === 'order' && (
@@ -178,8 +181,9 @@ export default function ManualReallocationDialog({
               Available from source: {getSourceAvailable()} kg
             </div>
             {reallocQuantity > getSourceAvailable() && (
-              <div className="text-sm text-red-500 mt-1">
-                ⚠️ Quantity exceeds available amount
+              <div className="flex items-center gap-1 text-sm text-red-500 mt-1">
+                <Icon icon="ant-design:warning-outlined" width={16} height={16} />
+                <span>Quantity exceeds available amount</span>
               </div>
             )}
           </div>

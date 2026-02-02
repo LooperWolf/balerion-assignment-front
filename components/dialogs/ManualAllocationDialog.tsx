@@ -1,5 +1,6 @@
 'use client'
 
+import { Icon } from '@iconify/react'
 import { AllocationStatus, InventoryItem } from '@/lib/types'
 
 interface OrderWithStatus {
@@ -191,8 +192,9 @@ export default function ManualAllocationDialog({
               Max allocatable: {maxAllocatable} kg
             </div>
             {manualAllocQuantity > getWarehouseInventoryForItem(targetOrder.itemId, manualAllocWarehouse) && (
-              <div className="text-sm text-red-500 mt-1">
-                ⚠️ Quantity exceeds available inventory
+              <div className="flex items-center gap-1 text-sm text-red-500 mt-1">
+                <Icon icon="ant-design:warning-outlined" width={16} height={16} />
+                <span>Quantity exceeds available inventory</span>
               </div>
             )}
           </div>

@@ -3,6 +3,7 @@
 import { ReactNode } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { Icon } from '@iconify/react'
 
 interface DashboardLayoutProps {
   children: ReactNode
@@ -57,7 +58,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                         : 'text-gray-600 hover:bg-gray-100'
                     }`}
                   >
-                    📋 Order Management
+                    <Icon icon="ant-design:ordered-list-outlined" width={16} className="inline mr-2" /> Order Management
                   </Link>
                 </li>
                 <li>
@@ -69,7 +70,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                         : 'text-gray-600 hover:bg-gray-100'
                     }`}
                   >
-                    🐟 Supply Management
+                    <Icon icon="ant-design:shop-outlined" width={16} className="inline mr-2" /> Supply Management
                   </Link>
                 </li>
                 <li>
@@ -81,7 +82,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                         : 'text-gray-600 hover:bg-gray-100'
                     }`}
                   >
-                    📊 Analytics
+                    <Icon icon="ant-design:line-chart-outlined" width={16} className="inline mr-2" /> Analytics
                   </Link>
                 </li>
               </ul>

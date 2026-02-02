@@ -1,5 +1,7 @@
 'use client'
 
+import { Icon } from '@iconify/react'
+
 interface ConfirmDialogProps {
   isOpen: boolean
   title: string
@@ -21,8 +23,11 @@ export default function ConfirmDialog({
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-lg shadow-xl w-full max-w-md">
         <div className="p-6">
-          <h3 className="text-lg font-bold text-gray-900 mb-2">{title}</h3>
-          <p className="text-gray-700 mb-4">{message}</p>
+          <div className="flex items-center gap-3 mb-4">
+            <Icon icon="ant-design:exclamation-circle-outlined" width={24} height={24} className="text-amber-500" />
+            <h3 className="text-lg font-bold text-gray-900">{title}</h3>
+          </div>
+          <p className="text-gray-700">{message}</p>
         </div>
         <div className="p-6 border-t flex justify-end gap-3">
           <button

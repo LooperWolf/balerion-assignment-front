@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { Icon } from '@iconify/react'
 import { InventoryItem } from '@/lib/types'
 import { ApiService } from '@/utils/apiService'
 
