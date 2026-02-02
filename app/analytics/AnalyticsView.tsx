@@ -64,7 +64,7 @@ export default function AnalyticsView() {
           <div className="text-3xl font-bold text-blue-900">
             {inventory_summary.total_inventory_kg.toFixed(1)} kg
           </div>
-          <div className="text-green-600 text-sm mt-1">
+          <div className="text-green-700 text-sm mt-1">
             ฿{inventory_summary.total_value_thb.toLocaleString()} value
           </div>
         </div>
@@ -74,7 +74,7 @@ export default function AnalyticsView() {
           <div className="text-3xl font-bold text-green-900">
             {inventory_summary.available_for_sale_kg.toFixed(1)} kg
           </div>
-          <div className="text-blue-600 text-sm mt-1">
+          <div className="text-blue-700 text-sm mt-1">
             {(inventory_summary.available_for_sale_kg / inventory_summary.total_inventory_kg * 100).toFixed(1)}% utilization
           </div>
         </div>
@@ -84,7 +84,7 @@ export default function AnalyticsView() {
           <div className="text-3xl font-bold text-orange-900">
             {order_summary.pending_orders}
           </div>
-          <div className="text-orange-600 text-sm mt-1">
+          <div className="text-orange-700 text-sm mt-1">
             ฿{order_summary.total_pending_value_thb.toLocaleString()} pending value
           </div>
         </div>
@@ -94,7 +94,7 @@ export default function AnalyticsView() {
           <div className="text-3xl font-bold text-purple-900">
             {order_summary.weekly_orders_count}
           </div>
-          <div className="text-purple-600 text-sm mt-1">
+          <div className="text-purple-700 text-sm mt-1">
             Processing: {order_summary.processing_orders}
           </div>
         </div>
@@ -159,9 +159,9 @@ export default function AnalyticsView() {
               <div key={index} className="flex justify-between items-center py-2 border-b border-gray-100 last:border-0">
                 <div>
                   <div className="font-medium text-gray-900">{trend.date}</div>
-                  <div className="text-sm text-gray-500">{trend.supplied_kg.toFixed(1)} kg supplied</div>
+                  <div className="text-sm text-gray-600">{trend.supplied_kg.toFixed(1)} kg supplied</div>
                 </div>
-                <div className="text-green-600 font-semibold">
+                <div className="text-green-700 font-semibold">
                   ฿{trend.value_thb.toLocaleString()}
                 </div>
               </div>
@@ -177,9 +177,9 @@ export default function AnalyticsView() {
               <div key={index} className="flex justify-between items-center py-2 border-b border-gray-100 last:border-0">
                 <div>
                   <div className="font-medium text-gray-900">{trend.date}</div>
-                  <div className="text-sm text-gray-500">{trend.sold_kg.toFixed(1)} kg sold</div>
+                  <div className="text-sm text-gray-600">{trend.sold_kg.toFixed(1)} kg sold</div>
                 </div>
-                <div className="text-blue-600 font-semibold">
+                <div className="text-blue-700 font-semibold">
                   ฿{trend.revenue_thb.toLocaleString()}
                 </div>
               </div>
@@ -215,13 +215,13 @@ export default function AnalyticsView() {
                   <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
                     {customer.name}
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                     {customer.total_orders}
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-green-600">
+                  <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-green-700">
                     ฿{customer.total_spent_thb.toLocaleString()}
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                     {customer.last_order_date}
                   </td>
                 </tr>

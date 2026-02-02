@@ -1,18 +1,25 @@
 'use client'
 
-import { useState, ReactNode } from 'react'
+import { ReactNode } from 'react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 
 interface DashboardLayoutProps {
-  activeView: string
-  setActiveView: (view: string) => void
   children: ReactNode
 }
 
-export default function DashboardLayout({ 
-  activeView, 
-  setActiveView, 
-  children 
-}: DashboardLayoutProps) {
+export default function DashboardLayout({ children }: DashboardLayoutProps) {
+  const pathname = usePathname()
+
+  const getActiveView = () => {
+    if (pathname === '/orders' || pathname.startsWith('/orders')) return 'orders'
+    if (pathname === '/supply' || pathname.startsWith('/supply')) return 'supply'
+    if (pathname === '/analytics' || pathname.startsWith('/analytics')) return 'analytics'
+    return 'orders'
+  }
+
+  const activeView = getActiveView()
+
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
@@ -21,7 +28,9 @@ export default function DashboardLayout({
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center">
               <div className="flex-shrink-0">
-                <h1 className="text-2xl font-bold text-gray-900">Salmon Supply Dashboard</h1>
+                <Link href="/" className="text-2xl font-bold text-gray-900 hover:text-blue-600 transition-colors">
+                  Salmon Supply Dashboard
+                </Link>
               </div>
             </div>
             <div className="flex items-center space-x-4">
@@ -39,41 +48,41 @@ export default function DashboardLayout({
             <div className="bg-white rounded-lg shadow-sm p-6">
               <h2 className="text-lg font-semibold text-gray-900 mb-4">Navigation</h2>
               <ul className="space-y-2">
-                 <li>
-                  <button
-                    onClick={() => setActiveView('orders')}
-                    className={`w-full text-left px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                <li>
+                  <Link
+                    href="/orders"
+                    className={`w-full text-left px-4 py-2 rounded-md text-sm font-medium transition-colors block ${
                       activeView === 'orders'
                         ? 'bg-blue-100 text-blue-700'
                         : 'text-gray-600 hover:bg-gray-100'
                     }`}
                   >
                     📋 Order Management
-                  </button>
+                  </Link>
                 </li>
                 <li>
-                  <button
-                    onClick={() => setActiveView('supply')}
-                    className={`w-full text-left px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                  <Link
+                    href="/supply"
+                    className={`w-full text-left px-4 py-2 rounded-md text-sm font-medium transition-colors block ${
                       activeView === 'supply'
                         ? 'bg-blue-100 text-blue-700'
                         : 'text-gray-600 hover:bg-gray-100'
                     }`}
                   >
                     🐟 Supply Management
-                  </button>
+                  </Link>
                 </li>
                 <li>
-                  <button
-                    onClick={() => setActiveView('analytics')}
-                    className={`w-full text-left px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                  <Link
+                    href="/analytics"
+                    className={`w-full text-left px-4 py-2 rounded-md text-sm font-medium transition-colors block ${
                       activeView === 'analytics'
                         ? 'bg-blue-100 text-blue-700'
                         : 'text-gray-600 hover:bg-gray-100'
                     }`}
                   >
                     📊 Analytics
-                  </button>
+                  </Link>
                 </li>
               </ul>
             </div>

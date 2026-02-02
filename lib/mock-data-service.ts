@@ -155,7 +155,7 @@ export class MockDataService {
   }
 
   // Helper methods
-  private static getItemIdByName(name: string): string {
+  static getItemIdByName(name: string): string {
     const itemMap: Record<string, string> = {
       'Atlantic Salmon': 'Item-1',
       'Pacific Salmon': 'Item-2',
@@ -166,7 +166,7 @@ export class MockDataService {
     return itemMap[name] || 'Item-1'
   }
 
-  private static getWarehouseIdByLocation(location: string): string {
+  static getWarehouseIdByLocation(location: string): string {
     const warehouseMap: Record<string, string> = {
       'Cold Room A-1': 'WH-001',
       'Cold Room A-2': 'WH-001',
@@ -177,7 +177,7 @@ export class MockDataService {
     return warehouseMap[location] || 'WH-001'
   }
 
-  private static getSupplierIdByName(name: string): string {
+  static getSupplierIdByName(name: string): string {
     const supplierMap: Record<string, string> = {
       'Nordic Seafoods AS': 'SP-001',
       'Vancouver Fish Co.': 'SP-002',
@@ -188,7 +188,7 @@ export class MockDataService {
     return supplierMap[name] || 'SP-001'
   }
 
-  private static getOrderTypeByPriority(priority: string): any {
+  static getOrderTypeByPriority(priority: string): any {
     const typeMap: Record<string, any> = {
       'high': 'EMERGENCY',
       'medium': 'DAILY',

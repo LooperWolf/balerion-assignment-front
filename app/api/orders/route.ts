@@ -4,14 +4,14 @@ import { AutoAssignmentEngine } from '@/lib/auto-assignment'
 
 // Custom assignment engine that logs actions
 class LoggingAutoAssignmentEngine extends AutoAssignmentEngine {
-  private logEntries: any[] = []
+  logEntries: any[] = []
 
   constructor(inventory: any[], orders: any[], customers: any[]) {
     super(inventory, orders, customers)
   }
 
   // Override the assignOrders method to add logging
-  public assignOrders(): any[] {
+  assignOrders(): any[] {
     // Sort orders by priority (highest first)
     const sortedOrders = [...this.orders].sort((a, b) => {
       return this.getPriorityValue(a.type) - this.getPriorityValue(b.type)
@@ -37,7 +37,7 @@ class LoggingAutoAssignmentEngine extends AutoAssignmentEngine {
   }
 
   // Enhanced assignment with logging
-  private assignSingleOrderWithLogging(order: any): any {
+  assignSingleOrderWithLogging(order: any): any {
     const customer = this.customers.find((c: any) => c.id === order.customerId)
     if (!customer) {
       this.logEntry('ERROR', `Customer not found for order ${order.subOrderId}`, {
@@ -111,7 +111,7 @@ class LoggingAutoAssignmentEngine extends AutoAssignmentEngine {
     }
   }
 
-  private logEntry(level: string, message: string, details: any) {
+  logEntry(level: string, message: string, details: any) {
     this.logEntries.push({
       timestamp: new Date().toISOString(),
       action: level,
@@ -120,7 +120,7 @@ class LoggingAutoAssignmentEngine extends AutoAssignmentEngine {
     })
   }
 
-  public getLog(): any[] {
+  getLog(): any[] {
     return this.logEntries
   }
 }

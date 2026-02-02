@@ -11,9 +11,9 @@ import {
 
 // Auto-assignment algorithm implementation
 export class AutoAssignmentEngine {
-  private inventory: InventoryItem[]
-  private orders: OrderRow[]
-  private customers: Customer[]
+   inventory: InventoryItem[]
+   customers: Customer[]
+   orders: OrderRow[]
 
   constructor(inventory: InventoryItem[], orders: OrderRow[], customers: Customer[]) {
     this.inventory = inventory
@@ -22,7 +22,7 @@ export class AutoAssignmentEngine {
   }
 
   // Main assignment function
-  public assignOrders(): OrderRow[] {
+  assignOrders(): OrderRow[] {
     // Sort orders by priority (highest first)
     const sortedOrders = [...this.orders].sort((a, b) => {
       return this.getPriorityValue(a.type) - this.getPriorityValue(b.type)
@@ -41,7 +41,7 @@ export class AutoAssignmentEngine {
   }
 
   // Assign a single order
-  private assignSingleOrder(order: OrderRow): Partial<OrderRow> {
+  assignSingleOrder(order: OrderRow): Partial<OrderRow> {
     const customer = this.customers.find(c => c.id === order.customerId)
     if (!customer) {
       return { status: ALLOCATION_STATUS.ERROR, remark: 'Customer not found' }
@@ -82,7 +82,7 @@ export class AutoAssignmentEngine {
   }
 
   // Find best inventory match for an order
-  private findBestInventoryMatch(order: OrderRow): InventoryItem | null {
+  findBestInventoryMatch(order: OrderRow): InventoryItem | null {
     // Filter inventory by item type
     const itemInventory = this.inventory.filter(item => item.itemId === order.itemId)
     
@@ -109,7 +109,7 @@ export class AutoAssignmentEngine {
   }
 
   // Apply wildcard optimization to preserve small inventory for specific requests
-  private applyWildcardOptimization(order: OrderRow, match: InventoryItem): InventoryItem {
+  applyWildcardOptimization(order: OrderRow, match: InventoryItem): InventoryItem {
     // If this is a wildcard order, prefer larger inventory sources
     if (order.requestedWarehouseId === WILDCARDS.WAREHOUSE || 
         order.requestedSupplierId === WILDCARDS.SUPPLIER) {
@@ -130,7 +130,7 @@ export class AutoAssignmentEngine {
   }
 
   // Generate remark based on allocation result
-  private generateRemark(isFull: boolean, isPartial: boolean, match: InventoryItem): string {
+  generateRemark(isFull: boolean, isPartial: boolean, match: InventoryItem): string {
     if (isFull) {
       return `Fully allocated from ${match.warehouseId} (${match.supplierId})`
     } else if (isPartial) {
@@ -140,7 +140,7 @@ export class AutoAssignmentEngine {
   }
 
   // Get priority value for sorting
-  private getPriorityValue(type: string): number {
+  getPriorityValue(type: string): number {
     switch (type) {
       case ORDER_TYPES.EMERGENCY: return PRIORITY_TIERS.EMERGENCY
       case ORDER_TYPES.CLAIM: return PRIORITY_TIERS.CLAIM
@@ -151,7 +151,7 @@ export class AutoAssignmentEngine {
   }
 
   // Calculate profit/loss for an order
-  public calculateProfitLoss(order: OrderRow): { 
+  calculateProfitLoss(order: OrderRow): { 
     revenue: number; 
     cost: number; 
     profit: number; 
@@ -166,7 +166,7 @@ export class AutoAssignmentEngine {
   }
 
   // Get inventory utilization report
-  public getInventoryUtilization(): {
+  getInventoryUtilization(): {
     warehouseId: string;
     supplierId: string;
     itemId: string;

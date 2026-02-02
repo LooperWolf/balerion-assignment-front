@@ -114,17 +114,17 @@ export default function SupplyView() {
               .sort((a, b) => b.quantityAvailable - a.quantityAvailable)
               .map((item) => {
                 const totalValue = item.quantityAvailable * item.basePrice
-                const utilization = Math.min((item.quantityAvailable / 100) * 100, 100) // Simplified
+                const utilization = Math.min((item.quantityAvailable / 100) * 100, 100)
                 
                 return (
                   <tr key={`${item.itemId}-${item.warehouseId}-${item.supplierId}`} className="hover:bg-gray-50">
                     <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
                       {item.itemId}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                       {item.warehouseId}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                       {item.supplierId}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
@@ -133,7 +133,7 @@ export default function SupplyView() {
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                       ฿{item.basePrice.toLocaleString()}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-green-600">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-green-700">
                       ฿{totalValue.toLocaleString()}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
@@ -147,7 +147,7 @@ export default function SupplyView() {
                             style={{ width: `${utilization}%` }}
                           ></div>
                         </div>
-                        <span className="text-xs text-gray-500">{utilization.toFixed(0)}%</span>
+                        <span className="text-xs text-gray-900">{utilization.toFixed(0)}%</span>
                       </div>
                     </td>
                   </tr>
