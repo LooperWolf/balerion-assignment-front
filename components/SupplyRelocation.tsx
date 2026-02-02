@@ -1,13 +1,8 @@
 'use client'
 
 import { Icon } from '@iconify/react'
-import { InventoryItem } from '@/lib/types'
+import { InventoryItem, SupplyRelocationProps } from '@/lib/types'
 import { useState } from 'react'
-
-interface SupplyRelocationProps {
-  inventory: InventoryItem[]
-  onRelocate: (from: string, to: string, itemId: string, quantity: number) => Promise<void>
-}
 
 export default function SupplyRelocation({ inventory, onRelocate }: SupplyRelocationProps) {
   const [fromWarehouse, setFromWarehouse] = useState('')

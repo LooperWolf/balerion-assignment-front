@@ -1,25 +1,7 @@
 'use client'
 
 import { Icon } from '@iconify/react'
-import { AllocationStatus } from '@/lib/types'
-
-interface AssignmentLogEntry {
-  timestamp: string
-  orderId: string
-  message: string
-  action: string
-  details: any
-}
-
-interface AssignmentLogDialogProps {
-  isOpen: boolean
-  assignmentResult: any
-  assignmentLog: AssignmentLogEntry[]
-  onCancel: () => void
-  onApprove: () => void
-  onUpdateAllocation: (index: number, newQuantity: number) => void
-  onOpenManualAllocation: (order: any, index: number) => void
-}
+import { AllocationStatus, AssignmentLogEntry, AssignmentLogDialogProps } from '@/lib/types'
 
 export default function AssignmentLogDialog({
   isOpen,

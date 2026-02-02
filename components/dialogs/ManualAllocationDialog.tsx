@@ -1,30 +1,7 @@
 'use client'
 
 import { Icon } from '@iconify/react'
-import { AllocationStatus, InventoryItem } from '@/lib/types'
-
-interface OrderWithStatus {
-  subOrderId: string
-  itemId: string
-  allocatedQty: number
-  requestedQty: number
-  status: AllocationStatus
-}
-
-interface ManualAllocationDialogProps {
-  isOpen: boolean
-  selectedOrder: OrderWithStatus | null
-  selectedAssignmentOrder: any
-  manualAllocWarehouse: string
-  manualAllocSupplier: string
-  manualAllocQuantity: number
-  inventory: InventoryItem[]
-  onWarehouseChange: (warehouse: string) => void
-  onSupplierChange: (supplier: string) => void
-  onQuantityChange: (quantity: number) => void
-  onCancel: () => void
-  onAllocate: () => void
-}
+import { AllocationStatus, InventoryItem, OrderWithStatus, ManualAllocationDialogProps } from '@/lib/types'
 
 export default function ManualAllocationDialog({
   isOpen,

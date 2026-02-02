@@ -150,3 +150,83 @@ export type OrderType = keyof typeof ORDER_TYPES
 export type AllocationStatus = keyof typeof ALLOCATION_STATUS
 export type OrderStatus = 'pending' | 'processing' | 'delivered' | 'confirmed'
 export type Priority = 'high' | 'medium' | 'low'
+
+// Dialog Props Interfaces
+
+export interface ConfirmDialogProps {
+  isOpen: boolean
+  title: string
+  message: string
+  onCancel: () => void
+  onConfirm: () => void
+}
+
+export interface AssignmentLogEntry {
+  timestamp: string
+  orderId: string
+  message: string
+  action: string
+  details: any
+}
+
+export interface AssignmentLogDialogProps {
+  isOpen: boolean
+  assignmentResult: any
+  assignmentLog: AssignmentLogEntry[]
+  onCancel: () => void
+  onApprove: () => void
+  onUpdateAllocation: (index: number, newQuantity: number) => void
+  onOpenManualAllocation: (order: any, index: number) => void
+}
+
+export interface ManualReallocationDialogProps {
+  isOpen: boolean
+  selectedOrder: OrderRow | null
+  reallocSource: 'warehouse' | 'order'
+  reallocSourceId: string
+  reallocQuantity: number
+  orders: OrderRow[]
+  warehouseInventory: Record<string, number>
+  onSourceTypeChange: (source: 'warehouse' | 'order') => void
+  onSourceIdChange: (sourceId: string) => void
+  onQuantityChange: (quantity: number) => void
+  onCancel: () => void
+  onReallocate: () => void
+}
+
+export interface SupplyRelocationProps {
+  inventory: InventoryItem[]
+  onRelocate: (from: string, to: string, itemId: string, quantity: number) => Promise<void>
+}
+
+export interface OrderWithStatus {
+  subOrderId: string
+  itemId: string
+  allocatedQty: number
+  requestedQty: number
+  status: AllocationStatus
+}
+
+export interface ManualAllocationDialogProps {
+  isOpen: boolean
+  selectedOrder: OrderWithStatus | null
+  selectedAssignmentOrder: any
+  manualAllocWarehouse: string
+  manualAllocSupplier: string
+  manualAllocQuantity: number
+  inventory: InventoryItem[]
+  onWarehouseChange: (warehouse: string) => void
+  onSupplierChange: (supplier: string) => void
+  onQuantityChange: (quantity: number) => void
+  onCancel: () => void
+  onAllocate: () => void
+}
+
+export interface OrderWithPL extends OrderRow {
+  profitLoss?: {
+    revenue: number
+    cost: number
+    profit: number
+    margin: number
+  }
+}

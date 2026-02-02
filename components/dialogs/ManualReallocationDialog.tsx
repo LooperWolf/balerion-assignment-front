@@ -1,22 +1,7 @@
 'use client'
 
 import { Icon } from '@iconify/react'
-import { AllocationStatus, OrderRow } from '@/lib/types'
-
-interface ManualReallocationDialogProps {
-  isOpen: boolean
-  selectedOrder: OrderRow | null
-  reallocSource: 'warehouse' | 'order'
-  reallocSourceId: string
-  reallocQuantity: number
-  orders: OrderRow[]
-  warehouseInventory: Record<string, number>
-  onSourceTypeChange: (source: 'warehouse' | 'order') => void
-  onSourceIdChange: (sourceId: string) => void
-  onQuantityChange: (quantity: number) => void
-  onCancel: () => void
-  onReallocate: () => void
-}
+import { AllocationStatus, OrderRow, ManualReallocationDialogProps } from '@/lib/types'
 
 export default function ManualReallocationDialog({
   isOpen,

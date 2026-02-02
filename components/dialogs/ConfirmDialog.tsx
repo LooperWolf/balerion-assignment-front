@@ -1,14 +1,7 @@
 'use client'
 
 import { Icon } from '@iconify/react'
-
-interface ConfirmDialogProps {
-  isOpen: boolean
-  title: string
-  message: string
-  onCancel: () => void
-  onConfirm: () => void
-}
+import { ConfirmDialogProps } from '@/lib/types'
 
 export default function ConfirmDialog({
   isOpen,
